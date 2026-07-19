@@ -1,0 +1,18 @@
+// Prisma schema for Financial OS.
+// Datasource points at Supabase Postgres via env vars (see .env.example).
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/infrastructure/persistence/prisma/generated"
+}
+
+// Since Prisma 7, connection URLs live in prisma.config.ts (for the CLI /
+// migrations) and are passed to PrismaClient via a driver adapter at
+// runtime (see src/infrastructure/persistence/prisma/client.ts) — the
+// schema's datasource block only declares the provider.
+datasource db {
+  provider = "postgresql"
+}
+
+// Models are intentionally omitted for now — schema design is a separate
+// step so domain modeling isn't rushed alongside project scaffolding.
